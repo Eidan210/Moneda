@@ -1,51 +1,80 @@
-# Simulador de Gasto Diario
+# Moneda — simulador de gasto diario
 
-Gestor de gastos por consola en Python, repartido en seis módulos. Calcula totales por día,
-semana y mes, y persiste los registros en JSON entre ejecuciones.
+Gestor de gastos por consola en **Python**. Registra gastos en pesos colombianos, dólares o euros y los convierte a **COP**. Después los lista con filtros, calcula totales por día o por rango de fechas y genera reportes diarios, semanales o mensuales, en la terminal o en **JSON**.
 
-`Python` · `JSON` · `tabulate`
+![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white)
+![JSON](https://img.shields.io/badge/persistencia-JSON-000000?style=flat-square&logo=json&logoColor=white)
+![tabulate](https://img.shields.io/badge/tabulate-tablas_en_consola-555555?style=flat-square)
+![Último commit](https://img.shields.io/github/last-commit/Eidan210/Moneda?style=flat-square&label=último%20commit)
 
----
+![Listado de gastos en la consola](docs/consola.webp)
 
 ## El problema
 
-Sin un registro estructurado de gastos es imposible saber en qué se va el dinero: los apuntes
-sueltos no se pueden sumar por periodo, filtrar ni convertir en un reporte.
+Sin un registro estructurado de gastos es imposible saber en qué se va el dinero: los apuntes sueltos no se pueden sumar por periodo, filtrar por categoría ni convertir en un reporte. Además, si se gasta en otras monedas, hace falta llevarlo todo a una moneda base para poder comparar.
 
-## La solución
+## Tecnologías
 
-Una aplicación de consola donde cada módulo hace una sola cosa. Registra el gasto, lo lista,
-agrega los totales por periodo y saca el reporte en tablas con `tabulate`, validando la entrada
-en cada paso.
+| Tecnología | Para qué se usa |
+| :--- | :--- |
+| **Python 3** | Menús, validación, conversión de moneda, filtros y agregación por periodo. |
+| **JSON** (`json`, `os`) | Persistencia de gastos en `gastos.json` y reportes en `reporte_diario.json`, `reporte_semanal.json` y `reporte_mensual.json`. |
+| **datetime** | Fecha automática del gasto (`YYYY-MM-DD`). |
+| **tabulate** | Tablas con formato `fancy_grid` en la terminal. |
 
-```python
-from gastos_calculo import total_gastos
-from gastos_registro import registrar_Nuevo_Gasto
-from gastos_reporte import reporte
-from gastos_listado import Listar_gastos
-from gastos_data import cargar_gastos
+## Funciones clave
 
-def menu_principal():
-    cargar_gastos()
-    while True:
-        ...
+- **Registro de gastos** con monto, moneda (COP, USD o EUR), categoría, descripción opcional y fecha del día. Cada gasto se guarda al instante en `gastos.json`.
+- **Conversión a COP** con tasas fijas: USD × 3.800 y EUR × 4.000. Se conservan el monto original y el convertido.
+- **Listado** de todos los gastos, filtrado por categoría o por rango de fechas.
+- **Totales** por día o por rango de fechas (semana o mes).
+- **Reportes** diario, semanal o mensual: se muestran en tabla o se añaden a un archivo JSON con el detalle y el total.
+- **Recuperación de errores:** entradas no numéricas no rompen el menú y un JSON corrupto se reinicia en vez de fallar.
+
+## Evidencias
+
+Total diario calculado con los datos de ejemplo (200 USD + 100 USD = 1.140.000 COP):
+
+```text
+Que Opcion Desea Usar: 1
+Ingrese la fecha que desea para mostrar los gastos de esa fecha: Formato YYYY-MM-DD: 2026-03-27
+
+╒════════════╤══════════════════════════════╕
+│   Fecha    │  Total Gastos Diarios (COP)  │
+╞════════════╪══════════════════════════════╡
+│ 2026-03-27 │           1140000            │
+╘════════════╧══════════════════════════════╛
 ```
 
-## Estructura
+Ejemplo de reporte diario guardado en JSON ([`reporte_diario.json`](reporte_diario.json)):
 
+```json
+{
+  "fecha_reporte": "2026-03-27",
+  "gastos_detallados": [
+    { "Moneda": "USD", "monto original": 200, "monto Transformado a COP": 760000, "categoria": "Comida", "descripcion": "N/A", "fecha": "2026-03-27" },
+    { "Moneda": "USD", "monto original": 100, "monto Transformado a COP": 380000, "categoria": "Transporte", "descripcion": "N/A", "fecha": "2026-03-27" }
+  ],
+  "total_gastado": 1140000
+}
 ```
-menu.py             → punto de entrada y bucle del menú
-gastos_registro.py  → alta de gastos con validación
-gastos_listado.py   → listado en tabla
-gastos_calculo.py   → totales diarios, semanales y mensuales
-gastos_reporte.py   → reporte agregado
-gastos_data.py      → carga y guardado en JSON
-gastos.json         → los datos
+
+### Arquitectura de módulos
+
+```mermaid
+flowchart LR
+    M["menu.py<br/>menú principal"] --> R["gastos_registro.py<br/>alta + conversión a COP"]
+    M --> L["gastos_listado.py<br/>todos / categoría / fechas"]
+    M --> C["gastos_calculo.py<br/>totales por periodo"]
+    M --> P["gastos_reporte.py<br/>reportes en tabla o JSON"]
+    R & L & C & P --> D["gastos_data.py<br/>lista Gastos + cargar/guardar"]
+    D <--> J[("gastos.json")]
+    P --> RJ[("reporte_*.json")]
 ```
 
-## Cómo ejecutarlo
+## Instalación y uso
 
-Necesita Python 3 y una única dependencia:
+Requiere Python 3 y la librería `tabulate`:
 
 ```bash
 git clone https://github.com/Eidan210/Moneda.git
@@ -54,12 +83,25 @@ pip install tabulate
 python menu.py
 ```
 
-## Lo que demuestra
+```text
+Moneda/
+├── menu.py             # Punto de entrada (también proyecto_python.py)
+├── gastos_registro.py  # Registro y conversión de moneda
+├── gastos_listado.py   # Listado con filtros
+├── gastos_calculo.py   # Totales por día o rango de fechas
+├── gastos_reporte.py   # Reportes en tabla o JSON
+├── gastos_data.py      # Carga y guardado en gastos.json
+└── gastos.json         # Gastos de ejemplo
+```
 
-Separación de responsabilidades llevada a seis archivos, agregación de datos por periodo y uso
-del guard `if __name__ == "__main__"` para que cada módulo se pueda importar sin ejecutar su
-menú.
+## Aprendizajes
+
+- **Separar responsabilidades** en seis módulos, con una única fuente de datos (`gastos_data.py`) compartida por el resto.
+- **Agregar datos por periodo** filtrando por fecha exacta o por rango, aprovechando que las fechas ISO `YYYY-MM-DD` se comparan bien como texto.
+- **Normalizar valores** (moneda base COP) sin perder el dato original.
+- **Persistir y anexar reportes** en JSON, cubriendo archivos inexistentes o corruptos.
+- **Usar el guard `if __name__ == "__main__"`** para que el menú no se ejecute al importar el módulo.
 
 ---
 
-Parte de mi portafolio → **[eidan210.github.io/portafolio-junior](https://eidan210.github.io/portafolio-junior/)**
+Desarrollado por **Eidan Alexander Carreño** ([@Eidan210](https://github.com/Eidan210)) · Campuslands.
