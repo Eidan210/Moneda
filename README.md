@@ -1,11 +1,32 @@
-# Moneda — simulador de gasto diario
+<div align="center">
+
+<a href="https://eidan210.github.io/portafolio-junior/">
+  <img src="docs/assets/banner.svg" alt="Moneda" width="100%"/>
+</a>
+
+<br/>
+
+![Python](https://img.shields.io/badge/Python-3-306998?style=for-the-badge&logo=python&logoColor=white)
+![JSON](https://img.shields.io/badge/persistencia-JSON-306998?style=for-the-badge&logo=json&logoColor=white)
+![tabulate](https://img.shields.io/badge/tabulate-tablas_en_consola-306998?style=for-the-badge)
+
+**Gestor de gastos por consola en Python.**<br/>
+Convierte todo a pesos y genera reportes diarios, semanales o mensuales.
+
+[El problema](#el-problema) ·
+[Tecnologías](#tecnologías) ·
+[Funciones clave](#funciones-clave) ·
+[Evidencias](#evidencias) ·
+[Instalación y uso](#instalación-y-uso) ·
+[Aprendizajes](#aprendizajes)
+
+</div>
+
+---
+
+## Sobre el proyecto
 
 Gestor de gastos por consola en **Python**. Registra gastos en pesos colombianos, dólares o euros y los convierte a **COP**. Después los lista con filtros, calcula totales por día o por rango de fechas y genera reportes diarios, semanales o mensuales, en la terminal o en **JSON**.
-
-![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white)
-![JSON](https://img.shields.io/badge/persistencia-JSON-000000?style=flat-square&logo=json&logoColor=white)
-![tabulate](https://img.shields.io/badge/tabulate-tablas_en_consola-555555?style=flat-square)
-![Último commit](https://img.shields.io/github/last-commit/Eidan210/Moneda?style=flat-square&label=último%20commit)
 
 ![Listado de gastos en la consola](docs/consola.webp)
 
@@ -102,6 +123,7 @@ Moneda/
 - **Persistir y anexar reportes** en JSON, cubriendo archivos inexistentes o corruptos.
 - **Usar el guard `if __name__ == "__main__"`** para que el menú no se ejecute al importar el módulo.
 
----
-
-Desarrollado por **Eidan Alexander Carreño** ([@Eidan210](https://github.com/Eidan210)) · Campuslands.
+<div align="center">
+<br/>
+<sub>Desarrollado por <b>Eidan Alexander Carreño</b> (<a href="https://github.com/Eidan210">@Eidan210</a>) · Campuslands · <a href="https://eidan210.github.io/portafolio-junior/">Ver mi portafolio</a></sub>
+</div>
