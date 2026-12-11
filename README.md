@@ -30,6 +30,8 @@ Gestor de gastos por consola en **Python**. Registra gastos en pesos colombianos
 
 ![Listado de gastos en la consola](docs/consola.webp)
 
+<img src="docs/assets/flow.svg" alt="Registrar, convertir a COP, guardar y reportar" width="100%"/>
+
 ## El problema
 
 Sin un registro estructurado de gastos es imposible saber en qué se va el dinero: los apuntes sueltos no se pueden sumar por periodo, filtrar por categoría ni convertir en un reporte. Además, si se gasta en otras monedas, hace falta llevarlo todo a una moneda base para poder comparar.
@@ -45,12 +47,19 @@ Sin un registro estructurado de gastos es imposible saber en qué se va el diner
 
 ## Funciones clave
 
+<img src="docs/assets/features.svg" alt="Registro, conversión, reportes y manejo de errores" width="100%"/>
+
+<details>
+<summary><b>Ver todas las funciones</b></summary>
+
 - **Registro de gastos** con monto, moneda (COP, USD o EUR), categoría, descripción opcional y fecha del día. Cada gasto se guarda al instante en `gastos.json`.
 - **Conversión a COP** con tasas fijas: USD × 3.800 y EUR × 4.000. Se conservan el monto original y el convertido.
 - **Listado** de todos los gastos, filtrado por categoría o por rango de fechas.
 - **Totales** por día o por rango de fechas (semana o mes).
 - **Reportes** diario, semanal o mensual: se muestran en tabla o se añaden a un archivo JSON con el detalle y el total.
 - **Recuperación de errores:** entradas no numéricas no rompen el menú y un JSON corrupto se reinicia en vez de fallar.
+
+</details>
 
 ## Evidencias
 

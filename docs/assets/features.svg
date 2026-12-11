@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 222" width="1000" height="222" role="img" aria-labelledby="t d">
+  <title id="t">Lo que hace el gestor</title>
+  <desc id="d">Registro, conversión, reportes y manejo de errores</desc>
+  <style>
+    text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; }
+    .card { fill: #ffffff; stroke: #d1d5db; }
+    .name { fill: #111827; font-size: 22px; font-weight: 700; }
+    .item { fill: #4b5563; font-size: 15px; }
+    @media (prefers-color-scheme: dark) {
+      .card { fill: #161b22; stroke: #30363d; }
+      .name { fill: #f0f6fc; }
+      .item { fill: #9ca3af; }
+    }
+  </style>
+  <g transform="translate(4 4)">
+    <rect class="card" width="232" height="206" rx="14"/>
+    <path d="M14 0 H218 A14 14 0 0 1 232 14 V18 H0 V14 A14 14 0 0 1 14 0 Z" fill="#15803d"/>
+    <circle cx="44" cy="62" r="22" fill="#15803d"/>
+    <path d="M35 50 H49 L54 55 V75 H35 Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M39 61 H50 M39 67 H50" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <text class="name" x="76" y="70">Registro</text>
+    <g class="item">
+      <text x="24" y="120">Monto, moneda y categoría</text>
+      <text x="24" y="148">fecha del día</text>
+      <text x="24" y="176">se guarda en JSON</text>
+    </g>
+  </g>
+  <g transform="translate(256 4)">
+    <rect class="card" width="232" height="206" rx="14"/>
+    <path d="M14 0 H218 A14 14 0 0 1 232 14 V18 H0 V14 A14 14 0 0 1 14 0 Z" fill="#2563eb"/>
+    <circle cx="44" cy="62" r="22" fill="#2563eb"/>
+    <circle cx="44" cy="62" r="12" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M48 57 C46 55 40 55 40 59 C40 63 48 61 48 65 C48 69 42 69 40 67 M44 53 V71" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <text class="name" x="76" y="70">Conversión</text>
+    <g class="item">
+      <text x="24" y="120">A pesos (COP)</text>
+      <text x="24" y="148">USD × 3.800</text>
+      <text x="24" y="176">EUR × 4.000</text>
+    </g>
+  </g>
+  <g transform="translate(508 4)">
+    <rect class="card" width="232" height="206" rx="14"/>
+    <path d="M14 0 H218 A14 14 0 0 1 232 14 V18 H0 V14 A14 14 0 0 1 14 0 Z" fill="#7c3aed"/>
+    <circle cx="44" cy="62" r="22" fill="#7c3aed"/>
+    <g fill="#fff"><rect x="33" y="62" width="6" height="12" rx="1.5"/><rect x="41" y="54" width="6" height="20" rx="1.5"/><rect x="49" y="58" width="6" height="16" rx="1.5"/></g>
+    <text class="name" x="76" y="70">Reportes</text>
+    <g class="item">
+      <text x="24" y="120">Totales por día o rango</text>
+      <text x="24" y="148">diario, semanal, mensual</text>
+      <text x="24" y="176">en tabla o JSON</text>
+    </g>
+  </g>
+  <g transform="translate(760 4)">
+    <rect class="card" width="232" height="206" rx="14"/>
+    <path d="M14 0 H218 A14 14 0 0 1 232 14 V18 H0 V14 A14 14 0 0 1 14 0 Z" fill="#dc2626"/>
+    <circle cx="44" cy="62" r="22" fill="#dc2626"/>
+    <path d="M44 49 L57 73 H31 Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M44 58 V65" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="44" cy="69" r="1.5" fill="#fff"/>
+    <text class="name" x="76" y="70">Errores</text>
+    <g class="item">
+      <text x="24" y="120">Entradas no numéricas</text>
+      <text x="24" y="148">no rompen el menú</text>
+      <text x="24" y="176">JSON corrupto: reinicia</text>
+    </g>
+  </g>
+</svg>
